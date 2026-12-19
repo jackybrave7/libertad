@@ -1,24 +1,32 @@
 import os
-from ftplib import FTP, error_perm
+import sys
+from ftplib import FTP
 
-host = os.environ["FTP_HOST"]
-user = os.environ["FTP_USER"]
-password = os.environ["FTP_PASSWORD"]
+def fail(message):
+    safe = message.replace(os.environ.get("FTP_PASSWORD") or "", "***")
+    print(f"::error::{safe}")
+    sys.exit(1)
+
+host = os.environ.get("FTP_HOST") or ""
+user = os.environ.get("FTP_USER") or ""
+password = os.environ.get("FTP_PASSWORD") or ""
 port = int(os.environ.get("FTP_PORT") or "21")
 remote_dir = (os.environ.get("FTP_SERVER_DIR") or "/public_html/").strip()
 
+if not host or not user or not password:
+    fail("FTP settings are missing")
+
 ftp = FTP()
-ftp.connect(host, port, timeout=60)
-ftp.login(user, password)
-ftp.set_pasv(True)
 try:
+    ftp.connect(host, port, timeout=60)
+    ftp.login(user, password)
+    ftp.set_pasv(True)
     if remote_dir not in ("", "/"):
         ftp.cwd(remote_dir)
     with open("index.html", "rb") as handle:
         ftp.storbinary("STOR index.html", handle)
-except error_perm as exc:
-    print(exc)
-    raise
-finally:
     ftp.quit()
+except Exception as exc:
+    fail(f"{type(exc).__name__}: {exc}")
+
 print("uploaded index.html")
