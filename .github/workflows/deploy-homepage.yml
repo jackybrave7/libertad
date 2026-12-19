@@ -6,6 +6,7 @@ on:
     paths:
       - index.html
       - .github/workflows/deploy-homepage.yml
+      - .github/scripts/upload-index.py
 
 concurrency:
   group: ftp-deploy
@@ -26,23 +27,4 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PORT: ${{ vars.FTP_PORT || 21 }}
           FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '/public_html/' }}
-        run: |
-          python3 - <<'PY'
-          import os
-          from ftplib import FTP
-
-          host = os.environ["FTP_HOST"]
-          user = os.environ["FTP_USER"]
-          password = os.environ["FTP_PASSWORD"]
-          port = int(os.environ.get("FTP_PORT") or "21")
-          remote_dir = os.environ.get("FTP_SERVER_DIR") or "/public_html/"
-
-          ftp = FTP()
-          ftp.connect(host, port, timeout=60)
-          ftp.login(user, password)
-          ftp.cwd(remote_dir)
-          with open("index.html", "rb") as handle:
-              ftp.storbinary("STOR index.html", handle)
-          ftp.quit()
-          print("uploaded index.html")
-          PY
+        run: python3 .github/scripts/upload-index.py
