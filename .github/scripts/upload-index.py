@@ -7,9 +7,9 @@ def fail(message):
     print(f"::error::{safe}")
     sys.exit(1)
 
-host = os.environ.get("FTP_HOST") or ""
-user = os.environ.get("FTP_USER") or ""
-password = os.environ.get("FTP_PASSWORD") or ""
+host = (os.environ.get("FTP_HOST") or "").strip()
+user = (os.environ.get("FTP_USER") or "").strip()
+password = (os.environ.get("FTP_PASSWORD") or "").strip()
 port = int(os.environ.get("FTP_PORT") or "21")
 remote_dir = (os.environ.get("FTP_SERVER_DIR") or "/public_html/").strip()
 
