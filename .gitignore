@@ -38,3 +38,8 @@ venv/
 play-hearts/video1.mp4
 play-hearts/video2.mp4
 play-hearts/video3.mp4
+
+# Local publication staging and backups
+.publish-stage/
+.publish-backups/
+orbit-profile/

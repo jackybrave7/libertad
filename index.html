@@ -1,215 +1,49 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Театр-лаборатория LIBERTAD | Каменное сердце</title>
-  <meta name="description" content="LIBERTAD — независимый театр-лаборатория в Москве. Спектакли «Комета», «Каменное сердце», «Русалочка», «Человек с Альтаира».">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://libertad-theater.ru/">
-  <link rel="icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/home.css">
-</head>
-<body>
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="/"><img src="images/logo-wordmark.png" alt="LIBERTAD, театр-лаборатория"></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Меню"><span></span></button>
-      <nav class="nav-links" id="nav-links">
-        <a class="is-current" href="/">О театре</a>
-        <a href="#spektakli">Спектакли</a>
-        <a href="kometa.html">Комета</a>
-        <a href="stone-heart.html">Каменное сердце</a>
-        <a href="rusalochka.html">Русалочка</a>
-        <a href="support.html">Поддержать</a>
-      </nav>
-    </div>
-  </header>
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIBERTAD — театр живого эксперимента</title><meta name="description" content="Театр-лаборатория LIBERTAD. Спектакли, актёры и будущие проекты. Исследуем человека через актёрское искусство и технологии."><link rel="canonical" href="https://libertad-theater.ru/"><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="orbit/style.css">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header id="top">
+<a href="#top"><img width="198" src="images/logo-wordmark.png" alt="LIBERTAD — театр-лаборатория"></a>
+<nav><a href="#shows">Спектакли</a><a href="#about">О театре</a><a href="#actors">Актёры</a><a href="#casting">Кастинг</a><a href="#plans">Голосование</a><a href="#contacts">Контакты</a></nav><button class="sound" aria-pressed="false"><i></i><span>Звук выкл</span></button>
+<a class="pill" href="support.html">Поддержать ↗</a>
+</header>
+<main>
+<section id="shows">
+<div class="line"><h1>Театр живого эксперимента</h1><div class="help"><svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" fill="none"><path d="M13 1v24M1 13h24M9 5l4-4 4 4M9 21l4 4 4-4M5 9l-4 4 4 4M21 9l4 4-4 4"/></svg>Вращайте кубы в любую сторону</div></div>
+<div class="grid"></div>
+</section>
+<section id="about">
+<div class="split"><div><small>Москва · Независимый театр</small><h2>О театре</h2></div>
+<div><p class="lead">Что происходит с актёром, когда декорация начинает отвечать ему?</p>
+<p>В театре-лаборатории LIBERTAD мы начинаем с работы над ролью. Как меняется дыхание героя, когда он решается на сделку? Что выдаёт его раньше слов?</p>
+<p>На репетициях мы ищем для этих перемен сценическую форму. В «Каменном сердце» проекции оживают в такт игре актёров. В «Русалочке» мы пробуем рассказать историю моря через звук, прикосновение и ветер.</p>
+<a class="under" href="#plans">Выбрать будущую постановку ↗</a></div></div>
+<div class="team"></div>
+</section>
+<section id="actors">
+<div class="line"><h2>Актёры</h2><a href="alumni.html">Актёры, которые работали с нами ↗</a></div>
+<small>Сегодня на сцене</small><div class="portraits" id="now"></div>
 
-  <main>
-    <section class="hero">
-      <div>
-        <img class="hero-logo" src="images/logo-wordmark.png" width="1024" height="341" alt="LIBERTAD — театр-лаборатория">
-        <p>Пространство эксперимента — синтез актёрского мастерства и современных технологий.</p>
-        <a class="btn" href="#spektakli">Спектакли</a>
-      </div>
-    </section>
-
-    <section class="section" id="afisha">
-      <div class="wrap afisha">
-        <a href="stone-heart.html"><img src="images/stone-heart-card.jpg" alt="Иллюстрация к спектаклю «Каменное сердце»"></a>
-        <div>
-          <p class="kicker">Лист ожидания</p>
-          <h2 class="display">«Каменное сердце»</h2>
-          <p>Сказочная драма по В. Гауфу · 10+</p>
-          <p>Мистическая драма с живым видеомэппингом.</p>
-          <div class="afisha-actions">
-            <a class="btn" href="stone-heart.html">Лист ожидания</a>
-            <a class="btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfS_l4XH5NYjdwcIHnTLesLSsMJUYGAM_aYKg0-vHMJBykwBQ/viewform" target="_blank" rel="noopener">Кастинг</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section cream" id="spektakli">
-      <div class="wrap">
-        <h2 class="display">Спектакли</h2>
-        <div class="shows">
-          <a class="show" href="stone-heart.html#premiere-tickets">
-            <img src="images/stone-heart-card.jpg" alt="Иллюстрация к спектаклю «Каменное сердце»">
-            <div class="show-body">
-              <p class="kicker">Лист ожидания</p>
-              <h3 class="display">«Каменное сердце»</h3>
-              <p class="show-note">Сказочная драма по В. Гауфу · 10+</p>
-              <p>Мистическая драма с живым видеомэппингом.</p>
-              <span class="more">В лист ожидания</span>
-            </div>
-          </a>
-          <a class="show" href="kometa.html#showing">
-            <img src="images/kometa-illustration.jpg" alt="Иллюстрация к спектаклю «Комета»">
-            <div class="show-body">
-              <p class="kicker">Показ состоялся · 31 октября</p>
-              <h3 class="display">«Комета»</h3>
-              <p class="show-note">Экспериментальная драмеди · 16+</p>
-              <p>К Земле приближается комета. И, как назло, именно сейчас.</p>
-              <span class="more">Смотреть видео</span>
-            </div>
-          </a>
-          <a class="show" href="rusalochka.html">
-            <img src="images/rusalochka-rehearsal.jpg" alt="Репетиция спектакля «Русалочка»">
-            <div class="show-body">
-              <p class="kicker">В производстве</p>
-              <h3 class="display">«Русалочка»</h3>
-              <p class="show-note">По мотивам сказки Ганса Христиана Андерсена</p>
-              <p>Иммерсивный спектакль, в котором история рассказывается через звук, прикосновение и ветер.</p>
-              <span class="more">О спектакле</span>
-            </div>
-          </a>
-          <a class="show" href="chelovek-s-altaira.html">
-            <img src="images/chelovek-s-altaira.jpg" alt="Планета в свете звезды — образ спектакля «Человек с Альтаира»">
-            <div class="show-body">
-              <p class="kicker">В производстве</p>
-              <h3 class="display">«Человек с Альтаира»</h3>
-              <p class="show-note">Фантастическая драма для настоящих мечтателей</p>
-              <p>Что, если встреча с тем, кто прилетел с далёкой звезды, заставит тебя по-новому взглянуть на весь мир? Необыкновенное путешествие между двумя мирами, полное загадок, открытий и неожиданных встреч, постепенно превращается в поиски ответа на главный вопрос: что значит быть человеком</p>
-              <span class="more">О спектакле</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap lead-grid">
-        <div>
-          <h2 class="display">Давайте знакомиться</h2>
-          <p>LIBERTAD — независимый театральный коллектив, работающий в формате антрепризы и базирующийся в Москве. И сейчас мы занимаемся первым нашим проектом — спектаклем «Каменное сердце».</p>
-          <p>В центре нашей работы — актёр и его полное погружение: в историю, в обстоятельства, в человеческую природу. Нам близко старое, глубокое искусство проживания роли, внимательное отношение к тексту и смыслу. И одновременно нам интересно искать новые формы и языки — соединять классику с современными техническими средствами: видеомэппингом, проекциями, экранами.</p>
-          <blockquote>Мы — начинающий коллектив. Мы горим тем, что делаем, и только выстраиваем свой путь. Нам важны зритель, внимание и поддержка. Мы хотим стать частью культурной жизни Москвы и надеемся, что вы будете рядом и поможете нам вырасти.</blockquote>
-        </div>
-        <div class="frame">
-          <img src="images/hero-forest.jpg" alt="Атмосфера спектакля «Каменное сердце»">
-        </div>
-      </div>
-    </section>
-
-    <section class="section cream">
-      <div class="wrap">
-        <h2 class="display">Команда театра</h2>
-        <div class="team">
-          <article class="person">
-            <div class="portrait"><img src="images/team/evgeny-alferov.jpg" alt="Евгений Алферов"></div>
-            <h3 class="display">Евгений Алферов</h3>
-            <p class="role">Художественный руководитель</p>
-            <p>Режиссёр-педагог, одержимый идеей соединить правду актёрского проживания с магией технологий. <a href="https://evgeny-alferov.ru">Подробнее о Евгении</a></p>
-          </article>
-          <article class="person">
-            <div class="portrait"><img src="images/team/tami-iris.jpg" alt="Тами Айрис"></div>
-            <h3 class="display">Тами Айрис</h3>
-            <p class="role">Главный драматург</p>
-            <p>Автор пьес и музыкального оформления, придающая историям глубину и звучание.</p>
-          </article>
-          <article class="person">
-            <div class="portrait"><img src="images/team/sergey-chugunov.jpg" alt="Сергей Чугунов"></div>
-            <h3 class="display">Сергей Чугунов</h3>
-            <p class="role">Звукорежиссёр, композитор</p>
-            <p>Увлечён экспериментами с аналоговым звучанием: использует транзисторные магнитофоны и ламповые предусилители.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="actors">
-      <div class="wrap">
-        <h2 class="display">Актёрский состав</h2>
-        <div class="actors">
-          <article class="card"><div class="portrait"><img src="images/actors/yulia-masohina.jpg" alt=""></div><h3 class="display">Юлия Масохина</h3></article>
-          <article class="card"><div class="portrait"><img src="images/actors/aleksander-alabin.jpg" alt=""></div><h3 class="display">Александр Алабин</h3></article>
-          <article class="card"><div class="portrait"><img src="images/actors/mihail-nikitin.jpg" alt=""></div><h3 class="display">Михаил Никитин</h3></article>
-          <article class="card"><div class="portrait"><img src="images/actors/elena_bakal.jpg" alt=""></div><h3 class="display">Елена Бакал</h3></article>
-          <article class="card"><div class="portrait"><img src="images/actors/varvara-gusak.jpg" alt=""></div><h3 class="display">Варвара Гусак</h3></article>
-          <article class="card"><div class="portrait"><img src="images/actors/marina-konovalova.jpg" alt=""></div><h3 class="display">Марина Кононова</h3></article>
-          <article class="card"><div class="portrait"><img src="images/actors/darya-gurinova.jpg" alt=""></div><h3 class="display">Дарья Гуринова</h3></article>
-        </div>
-        <p class="center"><a class="alumni" href="https://libertad-theater.ru/alumni.html">Актёры, которые работали с нами</a></p>
-        <div class="center">
-          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfS_l4XH5NYjdwcIHnTLesLSsMJUYGAM_aYKg0-vHMJBykwBQ/viewform" target="_blank" rel="noopener">Хотите участвовать?</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section cream" id="plans">
-      <div class="wrap">
-        <h2 class="display">Наши планы</h2>
-        <p class="center" style="margin-top:-8px;margin-bottom:32px;color:var(--muted);">Ваш голос имеет значение — голосуйте за истории, которые вас трогают, и помогите определить, какие спектакли будут созданы следующими.</p>
-        <div class="plans">
-          <article class="play">
-            <img src="images/plans/kitayskaya-skazka.jpg" alt="">
-            <h3 class="display">Китайская народная сказка</h3>
-            <p>Китайские сказки бывают невероятно увлекательными! Мы ещё не определились с конкретной, но это точно будет интересно.</p>
-            <div class="vote"><span class="vote-count" data-plan-id="chinese-folk"><b>7</b><small>голосов</small></span><button class="vote-button" type="button" data-plan-id="chinese-folk" data-plan-title="Китайская народная сказка">Голосовать</button></div>
-          </article>
-          <article class="play">
-            <img src="images/plans/rur.jpg" alt="">
-            <h3 class="display">«Россумские универсальные роботы»</h3>
-            <p>Воссоздание и усовершенствование нашего спектакля. Фантастическая пьеса Карела Чапека об искусственных людях. Написанная в 1920 году, пьеса ввела в обиход слово «робот».</p>
-            <div class="vote"><span class="vote-count" data-plan-id="rur"><b>5</b><small>голосов</small></span><button class="vote-button" type="button" data-plan-id="rur" data-plan-title="Россумские универсальные роботы">Голосовать</button></div>
-          </article>
-          <article class="play">
-            <img src="images/plans/u-vrat-carstva.jpg" alt="">
-            <h3 class="display">«У врат царства»</h3>
-            <p>Первая пьеса из трилогии о философе Иваре Карено, лауреата Нобелевской премии по литературе Кнута Гамсуна.</p>
-            <div class="vote"><span class="vote-count" data-plan-id="kingdom-gates"><b>7</b><small>голосов</small></span><button class="vote-button" type="button" data-plan-id="kingdom-gates" data-plan-title="У врат царства">Голосовать</button></div>
-          </article>
-          <article class="play">
-            <img src="images/plans/kaligula.jpg" alt="">
-            <h3 class="display">«Каллигула»</h3>
-            <p>Император Каллигула: жестокий безумец или непонятый художник? Философская драма Альбера Камю о поиске истинной свободы.</p>
-            <div class="vote"><span class="vote-count" data-plan-id="caligula"><b>11</b><small>голосов</small></span><button class="vote-button" type="button" data-plan-id="caligula" data-plan-title="Каллигула">Голосовать</button></div>
-          </article>
-          <article class="play">
-            <img src="images/plans/lubov-zemnaya.jpg" alt="">
-            <h3 class="display">«Любовь земная»</h3>
-            <p>Фантастическая драма Арсения Сааведры. Люди живут и работают на Марсе, а чувства можно ненадолго включить только на Земле.</p>
-            <div class="vote"><span class="vote-count" data-plan-id="earthly-love"><b>4</b><small>голоса</small></span><button class="vote-button" type="button" data-plan-id="earthly-love" data-plan-title="Любовь земная">Голосовать</button></div>
-          </article>
-          <article class="play">
-            <img src="images/plans/alyi-bereg.jpg" alt="">
-            <h3 class="display">«Алый берег»</h3>
-            <p>Пьеса о сопротивлении в Германии в 1940 году. Пишет Тами Айрис по этюдам лаборатории 2025 года.</p>
-            <div class="vote"><span class="vote-count" data-plan-id="alyi-bereg"><b>3</b><small>голоса</small></span><button class="vote-button" type="button" data-plan-id="alyi-bereg" data-plan-title="Алый берег">Голосовать</button></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2 class="display">Наши партнёры</h2>
-        <div class="partners">
+</section>
+<section id="plans">
+<small>Голосование зрителей</small>
+<h2>Что поставим дальше?</h2>
+<p>Выберите историю, которую хотите увидеть на сцене.</p>
+<div class="poll">
+<div class="choices"></div>
+<div class="focusPlan"><div class="planet"><img alt=""></div>
+<div aria-live="polite"><h3></h3><p></p></div>
+<button class="pill" id="vote">Голосовать</button>
+<div id="feedback" role="status"></div>
+</div></div>
+</section>
+<section id="casting" class="split">
+<div><small>Присоединиться к театру</small><h2>Кастинг</h2></div>
+<div><p class="lead">Хотите выйти на сцену LIBERTAD?</p><p>Расскажите о себе в анкете для актёров.</p>
+<a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSfS_l4XH5NYjdwcIHnTLesLSsMJUYGAM_aYKg0-vHMJBykwBQ/viewform">Заполнить анкету ↗</a></div>
+</section>
+<section id="partners"><h2>Партнёры театра</h2><div class="partners">
           <a class="partner" href="https://t.me/biblioteka90v" target="_blank" rel="noopener">
             <img src="images/partners/biblioteka90.jpg" alt="">
             <strong>Библиотека №90 им. Неверова</strong>
@@ -225,66 +59,37 @@
             <strong>Киношкола Свободное кино</strong>
             <span>Информационный партнёр</span>
           </a>
-        </div>
+        <a class="partner" href="https://demidov-lab.ru/" target="_blank" rel="noopener"><img src="images/partners/demidov-school.png" alt="Логотип Школы актёрской индивидуальности"><strong>Школа актёрской индивидуальности</strong><span>Методологический партнёр</span></a></div>
         <div class="center"><a class="btn" href="partner.html">Стать партнёром театра</a></div>
       </div>
-    </section>
-
-    <section class="section cream">
-      <div class="wrap">
-        <h2 class="display">Контакты</h2>
-        <div class="contacts">
-          <div class="contact">
-            <h3 class="display">Адрес</h3>
-            <p>Театр-лаборатория LIBERTAD<br>Москва, м. Выхино<br>ул. Молдагуловой, 3Б, Библиотека №90 им. Неверова</p>
-          </div>
-          <div class="contact">
-            <h3 class="display">Связь</h3>
-            <p>По вопросам сотрудничества и аккредитации:</p>
-            <p><a href="mailto:yes@libertad-theater.ru">yes@libertad-theater.ru</a></p>
-            <div class="socials">
-              <a href="https://t.me/evgalf">Telegram</a>
-              <a href="https://wa.me/79067549992">WhatsApp</a>
-            </div>
-          </div>
-          <div class="contact">
-            <h3 class="display">Наши соцсети</h3>
-            <ul>
-              <li><a href="https://vk.com/libertad_theater" target="_blank" rel="noopener">ВКонтакте театра</a></li>
-              <li><a href="https://www.instagram.com/libertad_theater" target="_blank" rel="noopener">Instagram театра</a></li>
-              <li><a href="https://t.me/libertad_theater" target="_blank" rel="noopener">Telegram-канал</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-grid">
-      <div>
-        <h3 class="display" style="color:var(--accent-deep)">LIBERTAD</h3>
-        <p>Театр-лаборатория. Пространство эксперимента и поиска новых форм.</p>
-      </div>
-      <nav>
-        <h3 class="display">Навигация</h3>
-        <a href="/">О театре</a>
-        <a href="kometa.html">Комета</a>
-        <a href="stone-heart.html">Каменное сердце</a>
-        <a href="rusalochka.html">Русалочка</a>
-        <a href="chelovek-s-altaira.html">Человек с Альтаира</a>
-        <a href="support.html">Поддержать</a>
-        <a href="partner.html">Стать партнёром</a>
-        <a href="privacy-policy.html">Политика конфиденциальности</a>
-      </nav>
-      <div>
-        <h3 class="display">Контакты</h3>
-        <p>Москва, ул. Молдагуловой, 3Б</p>
-        <a href="mailto:yes@libertad-theater.ru">yes@libertad-theater.ru</a>
-      </div>
-    </div>
-    <p class="legal">© 2024–2026 Театр-лаборатория LIBERTAD. Все права защищены.</p>
-  </footer>
-  <script src="js/home.js"></script>
-</body>
-</html>
+    </section><section id="contacts">
+<div class="line"><h2>Контакты</h2><a href="mailto:yes@libertad-theater.ru">yes@libertad-theater.ru ↗</a></div>
+<div class="contactGrid">
+<div>
+<small>Где проходят спектакли</small>
+<h3>Москва, Выхино</h3>
+<p>Улица Молдагуловой, 3Б<br>Библиотека №90 им. Неверова</p>
+<p class="muted">Перед поездкой проверьте площадку и время в билете на выбранный спектакль.</p>
+<a class="under" href="https://yandex.ru/maps/?text=Москва%20Молдагуловой%203Б" target="_blank" rel="noopener">Построить маршрут ↗</a>
+<iframe class="map" title="Карта — Москва, улица Молдагуловой, 3Б" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Москва%20Молдагуловой%203Б&amp;output=embed"></iframe>
+<small>Связаться напрямую</small>
+<div class="contactLinks"><a href="https://t.me/evgalf">Telegram руководителя ↗</a><a href="https://wa.me/79067549992">WhatsApp · +7 906 754-99-92 ↗</a></div>
+<small>Следить за театром</small>
+<div class="contactLinks"><a href="https://t.me/libertad_theater">Telegram театра ↗</a><a href="https://vk.com/libertad_theater">ВКонтакте ↗</a></div>
+</div>
+<form id="contactForm">
+<h3>Напишите нам</h3>
+<p class="muted">Вопросы о спектаклях, сотрудничестве и аккредитации.</p>
+<label>Ваше имя<input name="sender" autocomplete="name" required maxlength="100"></label>
+<label>Ваш email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+<label>Тема<select name="subject"><option>Вопрос о спектакле</option><option>Сотрудничество</option><option>Аккредитация</option><option>Другое</option></select></label>
+<label>Сообщение<textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+<p class="muted formNote">Кнопка откроет вашу почтовую программу с готовым письмом. Отправьте его оттуда на yes@libertad-theater.ru.</p>
+<button class="pill" type="submit">Подготовить письмо ↗</button>
+<p id="mailStatus" role="status"></p>
+</form>
+</div>
+</section></main>
+<footer><a href="#top">LIBERTAD ↑</a><a href="mailto:yes@libertad-theater.ru">yes@libertad-theater.ru</a><a href="https://t.me/libertad_theater">Telegram ↗</a><a href="https://vk.com/libertad_theater">ВКонтакте ↗</a><a href="partner.html">Партнёрам</a><a href="privacy-policy.html">Конфиденциальность</a></footer>
+<dialog><button aria-label="Закрыть" onclick="this.parentNode.close()">×</button><img src="orbit/blanche.jpg" alt="Афиша спектакля Бланш"><p>Премьера · май 2027</p></dialog>
+<script src="orbit/sky.js"></script><script src="orbit/main.js"></script><dialog id="bio" aria-labelledby="actorName"><button aria-label="Закрыть" onclick="this.parentNode.close()">×</button><div></div></dialog><script src="orbit/explore.js"></script><script src="orbit/themes.js"></script></html>

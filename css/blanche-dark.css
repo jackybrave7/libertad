@@ -1,0 +1,9 @@
+html{background:#0d111c}
+body{width:100%;background:#0d111c}
+.negativeScene{background:#f2eee3;color:#151614;filter:invert(1);min-height:100svh;display:flow-root}
+.negativeScene>header,.negativeScene>main,.negativeScene>footer{width:min(90%,1440px);margin-inline:auto}
+.lightField{position:fixed;left:0;top:0;width:var(--diameter,700px);height:var(--diameter,700px);transform:translate(-50%,-50%);pointer-events:none;z-index:20;border-radius:50%;background:#fff;mix-blend-mode:difference;mask-image:radial-gradient(circle,black 0%,black 86%,transparent 100%);-webkit-mask-image:radial-gradient(circle,black 0%,black 86%,transparent 100%);opacity:0;transition:opacity .4s ease}
+.lightField.visible{opacity:1}
+.invitation{margin-top:30px;font:italic 24px/1.4 Georgia;max-width:38ch}
+@media(prefers-reduced-motion:reduce){.lightField{transition:none}}
+@supports not (mix-blend-mode:difference){.lightField{display:none}}
