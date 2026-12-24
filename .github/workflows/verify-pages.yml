@@ -1,0 +1,15 @@
+name: Verify public theatre pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [hero-next-showing]
+    paths:
+      - .github/workflows/verify-pages.yml
+      - .github/scripts/verify-pages.py
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published HTTPS pages and resources
+        run: python3 .github/scripts/verify-pages.py
