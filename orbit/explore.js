@@ -87,8 +87,9 @@ const projects=[
 ]
 const endpoint='https://script.google.com/macros/s/AKfycbzYS5YAbFZF8X_Yz0QMkwp5SD18HXGgpdYg-8J17MlTzyUmpvyYDdWkkik4XWo0aVYK/exec'
 const demo=!['libertad-theater.ru','www.libertad-theater.ru'].includes(location.hostname)
-let selected=3,busy=false
+let selected=3,busy=false,loading=!demo,loaded=demo
 const voted=new Set(),vote=$('#vote'),feedback=$('#feedback')
+if(!demo)projects.forEach(p=>p[3]=null)
 const options=projects.map((p,i)=>{
  const b=document.createElement('button')
  b.innerHTML='<span>'+p[1]+'</span><strong></strong>'
@@ -102,55 +103,79 @@ function choose(i){
  $('.planet img').src=new URL('images/plans/'+file+'.jpg',siteBase).href
  $('.focusPlan h3').textContent=title
  $('.focusPlan p').textContent=description
+ const max=Math.max(1,...projects.map(p=>p[3]??0))
  options.forEach((b,j)=>{
+  const count=projects[j][3]
   b.setAttribute('aria-pressed',j===i)
   b.disabled=busy
-  b.style.setProperty('--share',projects[j][3]/Math.max(1,...projects.map(p=>p[3]))*100+'%')
-  b.lastChild.textContent=projects[j][3]
-  b.setAttribute('aria-label',projects[j][1]+'. Голосов — '+projects[j][3])
+  b.style.setProperty('--share',(count??0)/max*100+'%')
+  b.lastChild.textContent=count===null?'—':count
+  b.setAttribute('aria-label',projects[j][1]+(count===null?'. Результаты загружаются':'. Голосов — '+count))
  })
- vote.disabled=busy||voted.has(id)
- vote.textContent=busy?'Отправляем…':voted.has(id)?'Голос учтён ✓':'Голосовать за проект'
+ vote.disabled=busy||loading||!loaded||voted.has(id)
+ vote.textContent=loading?'Загружаем результаты…':busy?'Отправляем…':voted.has(id)?'Голос учтён ✓':'Голосовать за проект'
  feedback.textContent=demo?'Демо · Голос останется только на этой странице.':''
+ if(!demo&&!loading&&!loaded)showLoadError()
+}
+function showLoadError(){
+ feedback.textContent='Не удалось загрузить результаты Google Sheets. '
+ const retry=document.createElement('button')
+ retry.textContent='Повторить';retry.style.textDecoration='underline'
+ retry.onclick=loadVotes
+ feedback.append(retry)
+}
+async function requestVotes(url,timeout){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout)
+ try{
+  const response=await fetch(url,{signal:controller.signal,cache:'no-store'})
+  if(!response.ok)throw Error('HTTP '+response.status)
+  const data=await response.json()
+  if(!data||typeof data!=='object'||data.error||data.status==='error')throw Error('Invalid voting response')
+  return data
+ }finally{clearTimeout(timer)}
+}
+async function loadVotes(){
+ if(busy)return
+ loading=true;choose(selected)
+ try{
+  const data=await requestVotes(endpoint+'?action=getVotes',15000)
+  if(!data.votes||typeof data.votes!=='object'||Array.isArray(data.votes))throw Error('Missing votes')
+  const counts=projects.map(p=>{
+   const count=Number(data.votes[p[0]]??0)
+   if(!Number.isSafeInteger(count)||count<0)throw Error('Invalid count')
+   return count
+  })
+  projects.forEach((p,i)=>p[3]=counts[i])
+  loaded=true
+ }catch{loaded=false;projects.forEach(p=>p[3]=null)}
+ loading=false;choose(selected)
 }
 choose(selected)
-if(!demo){
- busy=true
- choose(selected)
- vote.textContent='Загружаем результаты…'
- fetch(endpoint+'?action=getVotes',{signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(data=>{
-  for(const p of projects) p[3]=Number(data.votes[p[0]]??0)
-  busy=false;choose(selected)
- }).catch(()=>{busy=false;choose(selected);feedback.textContent='Не удалось обновить результаты. Обновите страницу.'})
-}
+if(!demo)loadVotes()
 vote.onclick=async()=>{
  const plan=projects[selected],id=plan[0]
- if(busy||voted.has(id))return
+ if(busy||loading||!loaded||voted.has(id))return
  if(demo){
   if(voted.size)projects.find(p=>voted.has(p[0]))[3]--
-  voted.clear()
-  plan[3]++
-  voted.add(id)
-  choose(selected)
-  return
+  voted.clear();plan[3]++;voted.add(id);choose(selected);return
  }
  busy=true;choose(selected)
  try{
   const key='libertad_plan_vote_id'
-  const clientId=localStorage.getItem(key)||crypto.randomUUID()
-  localStorage.setItem(key,clientId)
+  let clientId=localStorage.getItem(key)
+  if(!clientId){clientId=crypto.randomUUID();localStorage.setItem(key,clientId)}
   const params=new URLSearchParams({action:'vote',planId:id,title:id==='caligula'?'Каллигула':plan[1],clientId})
-  const response=await fetch(endpoint+'?'+params,{signal:AbortSignal.timeout(15000)})
-  const data=await response.json()
-  if(data.error||!Number.isFinite(Number(data.count)))throw Error(data.error||'Проверьте результаты после обновления страницы.')
-  plan[3]=Number(data.count)
-  voted.add(id)
+  const data=await requestVotes(endpoint+'?'+params,20000)
+  if(data.count===null||data.count===undefined||data.count==='')throw Error('Missing confirmation')
+  const count=Number(data.count)
+  if(!Number.isSafeInteger(count)||count<0)throw Error('Invalid confirmation')
+  plan[3]=count;voted.add(id);busy=false;choose(selected)
+ }catch{
   busy=false;choose(selected)
- }catch(e){
-  busy=false;choose(selected)
-  feedback.textContent='Не удалось подтвердить голос. '+e.message
+  feedback.textContent='Не удалось подтвердить голос. Проверьте соединение и попробуйте ещё раз.'
  }
 }
+
 // Silver particles originate at the contact point, including touch.
 const logo=$('header a'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let lastDust=0
