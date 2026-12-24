@@ -1,4 +1,6 @@
 import hashlib
+import json
+import re
 import pathlib
 import time
 import urllib.request
@@ -8,6 +10,7 @@ files = [
     ("index.html", ""),
     ("blanche.html", "blanche.html"),
     ("orbit/main.js", "orbit/main.js"),
+    ("orbit/explore.js", "orbit/explore.js"),
     ("orbit/themes.js", "orbit/themes.js"),
     ("js/blanche.js", "js/blanche.js"),
     ("js/blanche-dark.js", "js/blanche-dark.js"),
@@ -27,3 +30,16 @@ for local, remote in files:
         raise RuntimeError("Public file differs from published version: " + local)
     print("Verified HTTPS " + (remote or "/") + " (" + str(len(data)) + " bytes)", flush=True)
 print("Published pages and key resources match the release.", flush=True)
+
+# Read-only integration check; never submit a vote.
+source = pathlib.Path("orbit/explore.js").read_text(encoding="utf-8")
+endpoint = re.search(r"const endpoint='([^']+)'", source).group(1)
+request = urllib.request.Request(endpoint + "?action=getVotes", headers={"User-Agent": "LIBERTAD-Voting-Check/1.0"})
+with urllib.request.urlopen(request, timeout=30) as response:
+    payload = json.loads(response.read())
+votes = payload.get("votes", {})
+for project in ["chinese-folk", "rur", "kingdom-gates", "caligula", "earthly-love", "alyi-bereg"]:
+    value = votes.get(project)
+    if not isinstance(value, int) or value < 0:
+        raise ValueError("Invalid live Sheets count for " + project)
+print("Verified live Google Sheets results for all six projects. No votes submitted.", flush=True)
