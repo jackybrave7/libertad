@@ -64,7 +64,7 @@ shows.forEach(([name,status,url,folder],i)=>{
  Array.from({length:6},(_,j)=>j).forEach(j=>{
   const face=document.createElement('div')
   face.className='face'
-  const src=new URL('photos/'+folder+'/'+(j+1)+'.jpg',orbitBase).href
+  const src=new URL('photos/'+folder+'/'+(j+1)+'.jpg',orbitBase).href+'?v=20261225-rehearsal1'
   const photo=document.createElement('div')
   photo.className='photo'
   face.append(photo)
