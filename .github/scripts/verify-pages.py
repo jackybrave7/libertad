@@ -7,6 +7,10 @@ import urllib.request
 
 base = "https://libertad-theater.ru/"
 files = [
+    ("orbit/photos/blanche/1.jpg", "orbit/photos/blanche/1.jpg"),
+    ("orbit/photos/blanche/2.jpg", "orbit/photos/blanche/2.jpg"),
+    ("orbit/photos/blanche/3.jpg", "orbit/photos/blanche/3.jpg"),
+    ("orbit/photos/blanche/4.jpg", "orbit/photos/blanche/4.jpg"),
     ("index.html", ""),
     ("blanche.html", "blanche.html"),
     ("orbit/main.js", "orbit/main.js"),
