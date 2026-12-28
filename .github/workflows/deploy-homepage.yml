@@ -3,6 +3,7 @@ on:
   push:
     branches: [hero-next-showing]
     paths:
+      - language-preview/**
       - index.html
       - blanche.html
       - orbit/**

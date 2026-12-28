@@ -78,5 +78,7 @@
   "images/logo-wordmark.png",
   "orbit/music/blanche/full.mp3",
   "images/partners/demidov-school.png",
-  "images/actors/oleg-fedorov.jpg"
+  "images/actors/oleg-fedorov.jpg",
+  "language-preview/language.js",
+  "language-preview/language.css"
 ]
