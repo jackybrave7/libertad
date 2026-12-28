@@ -30,3 +30,29 @@ for domain in ["libertad-theater.ru","alferovproduction.ru"]:
         print("PUBLIC",domain,"FINAL",final,"SHA",hashlib.sha256(data).hexdigest(),"TITLE",title.group(1) if title else "(none)",flush=True)
     except Exception as error:
         print("PUBLIC unavailable",domain,type(error).__name__,flush=True)
+ftp=ftplib.FTP(timeout=25);ftp.connect(get("FTP_HOST"),21);ftp.login(get("FTP_USER"),get("FTP_PASSWORD"));ftp.cwd("/public_html")
+print("ENTRY FILES", [x for x in ftp.nlst() if x.rsplit("/",1)[-1] in ["index.html","index.php","index.htm",".htaccess"]],flush=True)
+for name in ["index.php","index.htm",".htaccess"]:
+    buf=io.BytesIO()
+    try:
+        ftp.retrbinary("RETR "+name,buf.write)
+        data=buf.getvalue();text=data.decode("utf-8",errors="replace")
+        title=re.search(r"<title[^>]*>(.*?)</title>",text,re.I|re.S)
+        print("ENTRY",name,"SHA",hashlib.sha256(data).hexdigest(),"TITLE",title.group(1) if title else "(none)",flush=True)
+        if name==".htaccess":
+            for line in text.splitlines():
+                if re.match(r"\s*(DirectoryIndex|RewriteRule|RewriteCond|Redirect)",line,re.I):
+                    print("ROUTING",line,flush=True)
+    except ftplib.error_perm:
+        print("No readable",name,flush=True)
+ftp.quit()
+for domain in ["libertad-theater.ru","alferovproduction.ru"]:
+    for name in ["index.html","index.php"]:
+        try:
+            request=urllib.request.Request("https://"+domain+"/"+name+"?incident-check="+str(int(time.time())),headers={"Cache-Control":"no-cache"})
+            with urllib.request.urlopen(request,timeout=20) as response:
+                data=response.read();final=response.geturl()
+            title=re.search(r"<title[^>]*>(.*?)</title>",data.decode("utf-8",errors="replace"),re.I|re.S)
+            print("PUBLIC ENTRY",domain,name,"FINAL",final,"SHA",hashlib.sha256(data).hexdigest(),"TITLE",title.group(1) if title else "(none)",flush=True)
+        except Exception as error:
+            print("PUBLIC ENTRY unavailable",domain,name,type(error).__name__,flush=True)
