@@ -7,6 +7,9 @@ import urllib.request
 
 base = "https://libertad-theater.ru/"
 files = [
+    ("orbit/music/kometa/theme.mp3", "orbit/music/kometa/theme.mp3"),
+    ("language-preview/language.js", "language-preview/language.js"),
+    ("language-preview/language.css", "language-preview/language.css"),
     ("orbit/photos/blanche/1.jpg", "orbit/photos/blanche/1.jpg"),
     ("orbit/photos/blanche/2.jpg", "orbit/photos/blanche/2.jpg"),
     ("orbit/photos/blanche/3.jpg", "orbit/photos/blanche/3.jpg"),
@@ -47,3 +50,8 @@ for project in ["chinese-folk", "rur", "kingdom-gates", "caligula", "earthly-lov
     if not isinstance(value, int) or value < 0:
         raise ValueError("Invalid live Sheets count for " + project)
 print("Verified live Google Sheets results for all six projects. No votes submitted.", flush=True)
+
+page = pathlib.Path("index.html").read_text(encoding="utf-8")
+if not all(token in page for token in ['data-language="ru"', 'data-language="eo"', "language-preview/language.js"]):
+    raise ValueError("Missing language controls")
+print("Verified bilingual homepage controls and assets.", flush=True)
