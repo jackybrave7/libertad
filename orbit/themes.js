@@ -3,7 +3,7 @@
  const cards=[...document.querySelectorAll('.grid>article')]
  const tracks=shows.map(s=>{
   const track=new Audio(new URL('music/'+s[3]+'/theme.mp3',orbitBase).href)
-  track.preload=['stone-heart','blanche'].includes(s[3])?'auto':'none';track.loop=s[3]!=='blanche';track.volume=0
+  track.preload=['stone-heart','blanche','kometa'].includes(s[3])?'auto':'none';track.loop=!['blanche','kometa'].includes(s[3]);track.volume=0
   return track
  })
  const fades=new Map()
