@@ -56,3 +56,14 @@ for domain in ["libertad-theater.ru","alferovproduction.ru"]:
             print("PUBLIC ENTRY",domain,name,"FINAL",final,"SHA",hashlib.sha256(data).hexdigest(),"TITLE",title.group(1) if title else "(none)",flush=True)
         except Exception as error:
             print("PUBLIC ENTRY unavailable",domain,name,type(error).__name__,flush=True)
+import socket,http.client
+for domain in ["libertad-theater.ru","alferovproduction.ru"]:
+    print("DNS",domain,sorted({r[4][0] for r in socket.getaddrinfo(domain,443,type=socket.SOCK_STREAM)}),flush=True)
+for url in ["http://libertad-theater.ru/","https://www.libertad-theater.ru/","http://libertad-theater.ru.swtest.ru/"]:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url,headers={"Cache-Control":"no-cache"}),timeout=15) as response:
+            data=response.read();final=response.geturl()
+        title=re.search(r"<title[^>]*>(.*?)</title>",data.decode("utf-8",errors="replace"),re.I|re.S)
+        print("ALTERNATE",url,"FINAL",final,"SHA",hashlib.sha256(data).hexdigest(),"TITLE",title.group(1) if title else "(none)",flush=True)
+    except Exception as error:
+        print("ALTERNATE unavailable",url,type(error).__name__,flush=True)
